@@ -8,6 +8,13 @@ import prisma from "lib/prismadb";
 import { sendSms } from "lib/sms/sendSms";
 import { getClaimUrl } from "lib/utils";
 import type { NextApiRequest, NextApiResponse } from "next";
+import { createHash, timingSafeEqual } from "crypto";
+// Constant-time string compare: hash both sides so lengths match, then timingSafeEqual.
+const safeEqual = (a: unknown, b: unknown): boolean => {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  return timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
+};
+
 
 type Reminder = {
   userId: string;
@@ -20,7 +27,7 @@ export default async function handler(
   res: NextApiResponse<Reminder[] | never>
 ) {
   const { apiKey } = req.query;
-  if (!process.env.API_KEY || apiKey !== process.env.API_KEY) {
+  if (!process.env.API_KEY || !safeEqual(apiKey, process.env.API_KEY)) {
     throw new Error("invalid API key");
   }
 
