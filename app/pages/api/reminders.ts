@@ -11,8 +11,8 @@ import type { NextApiRequest, NextApiResponse } from "next";
 import { createHash, timingSafeEqual } from "crypto";
 // Constant-time string compare: hash both sides so lengths match, then timingSafeEqual.
 const safeEqual = (a: unknown, b: unknown): boolean => {
-  if (typeof a !== 'string' || typeof b !== 'string') return false;
-  return timingSafeEqual(createHash('sha256').update(a).digest(), createHash('sha256').update(b).digest());
+  if (typeof a !== "string" || typeof b !== "string") return false;
+  return timingSafeEqual(createHash("sha256").update(a).digest(), createHash("sha256").update(b).digest());
 };
 
 
